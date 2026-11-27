@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound - Black Friday Deal Finder 2026</title>
+<meta name="description" content="Real Black Friday and Cyber Monday deals, checked one by one: sale price, usual price, discount, store link and check time for every deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Black Friday &middot; 27 Nov &ndash; Cyber Monday 30 Nov 2026</p>
+    <h1>DealHound</h1>
+    <p class="tagline">Real Black Friday deals, checked one by one. Every card shows the sale
+    price, the usual price, the discount it adds up to, a link to the product
+    at its store, and when the price was checked &mdash; plus an honest signal
+    for whether it is really a deal.</p>
+    <dl class="stats">
+      <div><dt>Deals checked</dt><dd id="stat-deals">&ndash;</dd></div>
+      <div><dt>Total savings</dt><dd id="stat-savings">&ndash;</dd></div>
+      <div><dt>Average discount</dt><dd id="stat-avg">&ndash;</dd></div>
+      <div><dt>New lows</dt><dd id="stat-lows">&ndash;</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Find a deal">
+    <input id="search" type="search" placeholder="Search deals, brands, stores&hellip;" aria-label="Search deals">
+    <div id="category-chips" class="chips" role="group" aria-label="Filter by category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store-filter"></select>
+      </label>
+      <label>Discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="savings">Biggest saving ($)</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="name">Name A&ndash;Z</option>
+        </select>
+      </label>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <section id="list-view" aria-label="Deals">
+    <div id="deals" class="grid"></div>
+  </section>
+
+  <section id="detail-view" aria-label="Deal detail" hidden></section>
+
+  <noscript><p class="empty">DealHound needs JavaScript to search and filter the deals.</p></noscript>
+</main>
+
+<footer class="wrap">
+  <h2>How these deals were checked</h2>
+  <p id="method"></p>
+  <p>Verdict guide: <strong>NEW LOW</strong> means a source calls it the lowest
+  price it has tracked. <strong>STRONG PRICE</strong> is 40% or more under list.
+  <strong>GOOD PRICE</strong> is a solid cut of 15&ndash;39%. <strong>BUNDLE
+  VALUE</strong> means the saving comes from the bundle, not a deep cut.</p>
+  <p>DealHound is an independent finder. It is not affiliated with Amazon,
+  Best Buy, Target, or any brand listed, and it earns nothing from the links
+  &mdash; they are plain links to the product at its store.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
